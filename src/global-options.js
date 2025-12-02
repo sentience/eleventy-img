@@ -4,7 +4,7 @@ const os = require("node:os");
 const Util = require("./util.js");
 const svgHook = require("./format-hooks/svg.js");
 
-const DEFAULTS = {
+const getDefaults = () => ({
   widths: ["auto"],
   formats: ["webp", "jpeg"], // "png", "svg", "avif"
 
@@ -95,7 +95,7 @@ const DEFAULTS = {
 
   // v5.0.0 Removed `extensions`, option to override output format with new file extension. It wasn’t being used anywhere or documented.
   // v6.0.0, removed `useCacheValidityInHash: true` see https://github.com/11ty/eleventy-img/issues/146#issuecomment-2555741376
-};
+});
 
 function getGlobalOptions(eleventyConfig, options, via) {
   let directories = eleventyConfig.directories;
@@ -117,5 +117,5 @@ function getGlobalOptions(eleventyConfig, options, via) {
 
 module.exports = {
   getGlobalOptions,
-  defaults: DEFAULTS,
+  getDefaults,
 };

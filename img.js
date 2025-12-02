@@ -12,7 +12,7 @@ const ImagePath = require("./src/image-path.js");
 
 const debug = require("debug")("Eleventy:Image");
 
-const GLOBAL_OPTIONS = require("./src/global-options.js").defaults;
+const { getDefaults } = require("./src/global-options.js");
 
 const { memCache, diskCache } = require("./src/caches.js");
 
@@ -22,7 +22,7 @@ let directoryManager = new DirectoryManager();
 
 /* Queue */
 let processingQueue = new PQueue({
-  concurrency: GLOBAL_OPTIONS.concurrency
+  concurrency: getDefaults().concurrency
 });
 processingQueue.on("active", () => {
   debug( `Concurrency: ${processingQueue.concurrency}, Size: ${processingQueue.size}, Pending: ${processingQueue.pending}` );

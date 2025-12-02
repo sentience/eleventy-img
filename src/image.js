@@ -13,7 +13,7 @@ const Util = require("./util.js");
 const ImagePath = require("./image-path.js");
 const generateHTML = require("./generate-html.js");
 
-const GLOBAL_OPTIONS = require("./global-options.js").defaults;
+const { getDefaults } = require("./global-options.js");
 const { existsCache, memCache, diskCache } = require("./caches.js");
 
 const debug = debugUtil("Eleventy:Image");
@@ -71,7 +71,7 @@ class Image {
     this.isRemoteUrl = typeof src === "string" && Util.isRemoteUrl(src);
 
     this.rawOptions = options;
-    this.options = Object.assign({}, GLOBAL_OPTIONS, options);
+    this.options = Object.assign({}, getDefaults(), options);
 
     // Compatible with eleventy-dev-server and Eleventy 3.0.0-alpha.7+ in serve mode.
     if(this.options.transformOnRequest && !this.options.urlFormat) {
